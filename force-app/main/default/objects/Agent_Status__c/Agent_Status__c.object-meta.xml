@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Agent Status</label>
+    <pluralLabel>Agent Statuses</pluralLabel>
+    <description>Tracks the current availability status of each call center agent.</description>
+    <nameField>
+        <label>Agent Status Number</label>
+        <type>AutoNumber</type>
+        <displayFormat>AS-{0000}</displayFormat>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ReadWrite</sharingModel>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableStreamingApi>true</enableStreamingApi>
+    <enableBulkApi>true</enableBulkApi>
+    <enableSharing>true</enableSharing>
+</CustomObject>
