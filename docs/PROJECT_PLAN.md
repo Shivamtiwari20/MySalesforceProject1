@@ -5,7 +5,7 @@
 > Budget: **₹0** — sirf free tools use honge.
 
 **Started:** 2026-10-02
-**Current Phase:** Phase 0 — Setup
+**Current Phase:** Phase 1 — Basics
 
 ---
 
@@ -165,7 +165,7 @@ Isliye Mock se Twilio par switch karna = sirf ek setting change.
 
 ### Phase 1 — Basics (2–3 hafte)
 **Seekhoge:** Data modeling, Apex basics, LWC basics, Flows
-- [ ] `Call_Log__c` object + fields
+- [x] `Call_Log__c` object + fields (+ tab + `SCC_User` permission set)
 - [ ] `Agent_Status__c` object
 - [ ] `CallService` — call log create/update
 - [ ] `CallerLookupService` — phone se record dhundhna
@@ -217,6 +217,7 @@ Isliye Mock se Twilio par switch karna = sirf ek setting change.
 
 | Date | Kya kiya | Next kya karna hai |
 |---|---|---|
+| 2026-10-02 | `Call_Log__c` object, 18 fields, tab, `SCC_User` permission set deploy kiye; test record banaya | GitHub push (login fix), `Agent_Status__c` object |
 | 2026-10-02 | Project plan banaya | Developer org banana |
 
 ---
@@ -226,7 +227,8 @@ Isliye Mock se Twilio par switch karna = sirf ek setting change.
 > Jo naya seekha, ya jahan atke aur kaise solve kiya — yahan likho.
 > Interview aur freelancing mein ye notes bahut kaam aayenge.
 
--
+- **Field-Level Security:** Metadata se deploy kiye fields admin ko bhi dikhte nahi jab tak FLS na mile — isliye Permission Set (`SCC_User`) banaya aur assign kiya (`sf org assign permset --name SCC_User`).
+- **AutoNumber Name field:** `CL-{000000}` format se har call log ka unique number apne aap banta hai.
 
 ---
 
