@@ -2,7 +2,7 @@
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
     <label>Call Log</label>
     <pluralLabel>Call Logs</pluralLabel>
-    <description>Ek call ka record: kisne, kab, kitni der, aur result kya raha.</description>
+    <description>Stores a single phone call: who called, when, how long it lasted, and the outcome.</description>
     <nameField>
         <label>Call Log Number</label>
         <type>AutoNumber</type>

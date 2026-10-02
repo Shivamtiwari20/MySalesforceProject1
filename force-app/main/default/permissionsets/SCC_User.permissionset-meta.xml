@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <label>Smart Contact Center User</label>
-    <description>Agents ko Smart Contact Center ke objects aur fields ka access deta hai.</description>
+    <description>Grants agents access to Smart Contact Center objects and fields.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <fieldPermissions>
         <editable>true</editable>
