@@ -167,12 +167,13 @@ Isliye Mock se Twilio par switch karna = sirf ek setting change.
 **Seekhoge:** Data modeling, Apex basics, LWC basics, Flows
 - [x] `Call_Log__c` object + fields (+ tab + `SCC_User` permission set)
 - [x] `Agent_Status__c` object (+ tab)
-- [ ] `CallService` — call log create/update
-- [ ] `CallerLookupService` — phone se record dhundhna
-- [ ] `clickToCall` LWC (Contact/Lead page par)
+- [x] `CallService` — call log create/update
+- [x] `CallerLookupService` — phone se record dhundhna
+- [x] `CallController` — LWC ke liye JSON → Map → wrapper
+- [x] `clickToCall` LWC (Contact/Lead page par)
 - [ ] `callHistory` LWC
-- [ ] Disposition + notes save karna
-- [ ] Test classes (75%+ coverage)
+- [x] Disposition + notes save karna
+- [x] Test classes (75%+ coverage)
 
 ### Phase 2 — Telephony Layer (3–4 hafte)
 **Seekhoge:** Interfaces, design patterns, Custom Metadata, callouts, Named Credentials, REST
@@ -211,19 +212,61 @@ Isliye Mock se Twilio par switch karna = sirf ek setting change.
 
 ---
 
-## 7. Progress Log
+## 7. Project Walkthrough — Step by Step
+
+### Architecture
+```
+clickToCall (LWC)        → User Call button dabata hai
+      ↓ JSON
+CallController           → JSON ko wrapper mein badalta hai
+      ↓ wrapper
+CallService              → Call log banata / update karta hai
+      ↓
+CallerLookupService      → Phone number se customer dhundhta hai
+      ↓
+Call_Log__c              → Har call ka record
+```
+
+### Ek call kaise chalti hai
+1. Agent Contact page par **Call** dabata hai
+2. Call log banta hai (Status: Ringing) aur customer se jud jaata hai
+3. **End Call** → End time aur duration save
+4. Disposition + Notes → **Save**
+
+### Steps
+
+| Step | Kya bana | Kaam |
+|---|---|---|
+| 1 | `Call_Log__c`, `Agent_Status__c` | Call ka record aur agent ka status save karna |
+| 2 | `CallerLookupService` | Phone number se Contact / Lead / Account dhundhna (SOSL) |
+| 3 | `CallService` | Call shuru, khatam aur result save karna |
+| 4 | `CallController` | LWC se aaya JSON padh kar `CallService` ko dena |
+| 5 | `clickToCall` LWC | Contact/Lead page par Call → End → Save |
+| 6 | `callHistory` LWC *(next)* | Customer ki pichhli calls ki list |
+
+### Rules
+- UI se Apex → **JSON + Map**
+- Apex se Apex → **Wrapper class**
+- Har method ko **ek hi parameter**
+
+---
+
+## 8. Progress Log
 
 > Har baar kaam karne ke baad ek line add karo (sabse naya upar).
 
 | Date | Kya kiya | Next kya karna hai |
 |---|---|---|
-| 2026-10-02 | `Agent_Status__c` object (3 fields + tab) deploy kiya, permission set update kiya | `CallerLookupService` Apex class + test |
-| 2026-10-02 | `Call_Log__c` object, 18 fields, tab, `SCC_User` permission set deploy kiye; test record banaya | GitHub push (login fix), `Agent_Status__c` object |
+| 2026-10-03 | `CallController` (100%) + `clickToCall` LWC banaya, Contact page par lagaya, UI se pehli call (CL-000003) | `callHistory` LWC |
+| 2026-10-02 | `CallService` (92%) + test, page layouts, `testCallFlow.apex` se org mein test (Contact link ✅) | `CallController` |
+| 2026-10-02 | `CallerLookupService` (SOSL) + test, 100% coverage | `CallService` |
+| 2026-10-02 | `Agent_Status__c` object (3 fields + tab) aur permission set update kiya | `CallerLookupService` Apex class + test |
+| 2026-10-02 | `Call_Log__c` object, 18 fields, tab, `SCC_User` permission set banaye | `Agent_Status__c` object |
 | 2026-10-02 | Project plan banaya | Developer org banana |
 
 ---
 
-## 8. Learning Notes
+## 9. Learning Notes
 
 > Jo naya seekha, ya jahan atke aur kaise solve kiya — yahan likho.
 > Interview aur freelancing mein ye notes bahut kaam aayenge.
@@ -235,8 +278,10 @@ Isliye Mock se Twilio par switch karna = sirf ek setting change.
 
 ---
 
-## 9. Ideas / Future Backlog
+## 10. Ideas / Future Backlog
 
+- Phone normalize ka "last 10 digits" rule configurable banana (`Telephony_Setting__mdt`) — abhi sirf India/US ke liye sahi
+- Disposition options LWC mein hardcoded hain → `getPicklistValues` se org se laana
 - WhatsApp integration
 - SMS campaigns (bulk SMS to a list view)
 - Call queue + round-robin routing
