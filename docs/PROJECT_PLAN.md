@@ -160,7 +160,7 @@ Isliye Mock se Twilio par switch karna = sirf ek setting change.
 ### Phase 0 — Setup
 - [x] Free Developer Edition org banana (Agentforce-enabled)
 - [x] VS Code se org connect karna (`sf org login web --alias scc-dev --set-default`)
-- [ ] GitHub par repo banana aur code push karna
+- [x] GitHub par repo banana aur code push karna
 - [ ] Ye plan file padh lena 🙂
 
 ### Phase 1 — Basics (2–3 hafte)
@@ -205,7 +205,7 @@ Isliye Mock se Twilio par switch karna = sirf ek setting change.
 **Seekhoge:** Testing, packaging, documentation
 - [ ] Jest tests for LWCs
 - [ ] Code cleanup + ESLint/Prettier pass
-- [ ] README with screenshots
+- [x] README with screenshots
 - [ ] Unlocked package banana
 - [ ] 3–5 min demo video
 - [ ] LinkedIn post + Upwork profile update

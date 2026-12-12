@@ -14,12 +14,15 @@ A CTI (Computer Telephony Integration) app built on the Salesforce Platform. Age
 
 ## Demo
 
-<!-- Add screenshots to docs/images/ and uncomment these lines -->
-<!-- ![Click to Call on a Contact record](docs/images/click-to-call.png) -->
-<!-- ![Wrap-up with disposition and notes](docs/images/wrap-up.png) -->
-<!-- ![Call Log record](docs/images/call-log.png) -->
+**Call flow on a Contact record: Call → End Call → Disposition and notes**
 
-_Screenshots and a short demo video are coming soon._
+| 1. Ready to call | 2. Call in progress | 3. Wrap-up |
+|---|---|---|
+| ![Click to Call ready](docs/images/click-to-call.png) | ![Call in progress](docs/images/in-call.png) | ![Wrap-up with disposition and notes](docs/images/wrap-up.png) |
+
+**The resulting Call Log**: direction, status, duration, provider and the matched Contact are filled in automatically.
+
+![Call Log record](docs/images/call-log.png)
 
 ---
 
